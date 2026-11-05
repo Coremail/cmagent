@@ -181,12 +181,13 @@ In the canvas TUI each shows as a status-bar chip or a sidebar panel
 
 ```sh
 cmagent                 # menu picker (first run: setup wizard)
-cmagent tui [--agent X] [-c] [--session ID] [--remote URL --token T]
-cmagent chat [--agent X] [-c]      # line-based REPL
+cmagent tui [--agent X] [-c] [--session ID] [--worktree [NAME]] [--remote URL --token T]
+cmagent chat [--agent X] [-c] [--worktree [NAME]] # line-based REPL
 cmagent -m "..." [--agent X]       # one-shot, non-interactive
 cmagent gateway [--port 3100]      # HTTP API; `gateway user add` for tokens
 cmagent acp [--agent X]            # ACP stdio server (IDE integration)
 cmagent ralph <new|run|status|...> # long iterative tasks
+cmagent worktrees [list|clean|delete|finish] # worktree branches and sessions
 cmagent im <send|file|notify|chats|messages|contacts|members|download|list|describe>
 cmagent init                       # first-time setup wizard
 cmagent config                     # interactive config editor

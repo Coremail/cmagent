@@ -53,6 +53,7 @@ Result:
   "agentInfo":{"name":"cmagent","version":"0.3.2","title":"cmagent (project)"},
   "agentCapabilities":{
     "loadSession":true,
+    "mcpCapabilities":{"http":true},
     "promptCapabilities":{"supportedContentTypes":["text","image"]},
     "sessionCapabilities":{}
   }
@@ -69,6 +70,34 @@ Result is `{"sessionId":"<uuid>"}`. The `cwd` becomes the session's
 workspace and determines which config, skills, and MCP servers are
 active. Immediately after, the agent emits an `available_commands_update`
 and a `session_info_update` notification (see below).
+
+### Client-provided MCP servers
+
+Both `session/new` and `session/load` accept `mcpServers`:
+
+```json
+{
+  "type": "http",
+  "name": "lunkr",
+  "url": "http://127.0.0.1:1234/mcp",
+  "headers": [{"name": "Authorization", "value": "Bearer <temporary-token>"}]
+}
+```
+
+Put the entries in the `mcpServers` array beside `cwd`. Only HTTP transport
+is supported. Remote endpoints require HTTPS; literal loopback endpoints
+may use HTTP. Headers and connections remain in memory and belong to one
+session; no environment variables or configuration files are changed.
+Discovery failure rejects session setup. Tools retain normal permission
+checks. Successfully registered tool names are added to the session's copy
+of an explicit profile allowlist, including `chat` and `coding`; disk profiles
+are unchanged. Skill attenuation and planning restrictions still apply.
+Profiles without an allowlist retain their existing risk policy.
+Reloading an already active session with different MCP settings
+is rejected; create a new session instead. A persisted session loaded into
+a new process receives the newly supplied settings.
+
+Design and validation: [ACP client MCP](internal/plans/2026-10-23-acp-client-mcp.md).
 
 ### `session/load`
 
