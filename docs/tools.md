@@ -88,7 +88,7 @@ Registered when a channel account is configured. See
 | Tool | Risk | What it does |
 |---|---|---|
 | `messaging_query` | Low | Read surface: list channels/chats/contacts, list group members, list/search messages, download attachments. |
-| `messaging_send` | Medium | Write surface: send messages/files, edit/delete, buttons, `notify` an operator. Gated per-account by `allow_outbound_send`. |
+| `messaging_send` | Medium | Write surface: send messages/files, edit/delete, buttons, `notify` an operator, and `mentions` to notify members of a group (Lunkr). Gated per-account by `allow_outbound_send`. |
 | `audit_query` | Low | Query the cross-channel inbound audit log (only the `sys-auditor` profile lists it by default). |
 | `sessions_send` | Medium | Send a message to another agent session (A2A). |
 

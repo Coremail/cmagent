@@ -62,6 +62,31 @@ the same surface regardless of platform:
   `messaging_send { action: "notify", channel, text }` to ping you when
   it's done — the one cross-scope exception.
 
+### Mentioning someone
+
+`send_message` takes `mentions`, so the agent can ask a particular
+person in a group to look — "the build is done, @Ada please check":
+
+```json
+{ "action": "send_message", "channel": "lunkr:work", "recipient": "#123#T",
+  "text": "build is green", "mentions": ["#45#U", "ada@example.com"] }
+```
+
+Each person is notified as a hand-typed `@` would notify them, and the
+message reads `@Ada @Bob build is green`. Lunkr only today;
+`describe_channel` reports it as `supports.mentions`.
+
+- **Members only, by id or email.** Each entry is a member's uid or
+  email as `list_members` reports it — never a name, since two people can
+  share one. Anyone not in the chat is refused by name, and nothing is
+  sent.
+- **Groups and discussions.** A direct chat refuses mentions.
+- **No `@all`.** Mentioning everyone is not offered.
+- **Once.** A long message that goes out in several parts mentions on the
+  first part only.
+- **Refused, not dropped.** On a channel that cannot mention, the send
+  answers `not_supported` rather than going out without the mention.
+
 ### Telling someone you are working on it
 
 On a channel that can show a draft, the reply appears as a placeholder
@@ -120,6 +145,8 @@ cmagent im download -t telegram --ref <attachment-ref> [--save-to out.pdf]
 
 # sending
 cmagent im send   -t telegram --to <chat-id> --text "build is green"
+cmagent im send   -t lunkr --to <discussion-uid> --text "please review" \
+                  --mention <member-uid-or-email>   # repeat for several
 cmagent im file   -t lunkr --to <uid> --path report.pdf
 cmagent im notify -t telegram --text "the migration finished"
 ```
@@ -174,6 +201,7 @@ a clean `not_supported` error.
 |---|:---:|:---:|:---:|:---:|:---:|
 | Adapter kind | bot / user¹ | bot | bot | bot | bot |
 | `send_message` | ✓ (plain) | ✓ (markdown, ≤4096) | ✓ (`mrkdwn`) | ✓ (≤2000) | ✓ |
+| `send_message` `mentions` | ✓ (group members) | — | — | — | — |
 | `send_file` | ✓ (≤10 files) | ✓ (≤50 MB) | ✓ | ✓ (≤25 MB, ≤10) | ✓ |
 | `edit_message` | ✓ | — | — | — | — |
 | `delete_message` | ✓² | — | — | — | — |
