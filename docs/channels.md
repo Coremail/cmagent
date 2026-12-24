@@ -62,6 +62,24 @@ the same surface regardless of platform:
   `messaging_send { action: "notify", channel, text }` to ping you when
   it's done — the one cross-scope exception.
 
+### Who sent it
+
+On Lunkr the agent is told who wrote each message it receives, group
+or direct, on a line of its own before the text:
+
+```
+[from: Ada <ada@example.com>, uid #45#U, in #123#T]
+```
+
+The uid is Lunkr's own id -- the one `mentions` takes, to answer the
+person back -- and the address is the one people know them by. `in`
+names the group or discussion, which nothing else tells the agent and
+which `list_members` and `list_messages` need; a direct chat leaves it
+out, since that chat's id is the sender's uid. A
+`/command` reaches the session without the line. In `list_messages`
+(and `cmagent im messages`), each message carries `sender_email` beside
+`sender_id` and `sender_name`.
+
 ### Mentioning someone
 
 `send_message` takes `mentions`, so the agent can ask a particular
